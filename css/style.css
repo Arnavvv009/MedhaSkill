@@ -1917,9 +1917,9 @@ h1, h2, h3, h4, h5, h6 {
 
 /* --- Responsive --- */
 @media (max-width: 1024px) {
-  .hero-content { grid-template-columns: 1fr; gap: 40px; }
-  .hero-visual { display: none; }
-  .hero-text h1 { max-width: 600px; }
+  .hero-content { grid-template-columns: 1fr; gap: 32px; }
+  .hero-visual { display: block; }
+  .hero-text h1 { max-width: 100%; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -1927,17 +1927,31 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 768px) {
+  .brand-logo-img {
+    height: 64px;
+  }
+
+  .footer-logo-img {
+    height: 96px;
+  }
+
+  .navbar .container {
+    gap: 12px;
+  }
+
   .nav-menu {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 300px;
+    width: min(320px, 85vw);
     height: 100vh;
     background: var(--bg-card);
     flex-direction: column;
-    padding: 80px 24px 24px;
+    align-items: stretch;
+    padding: 84px 20px 28px;
     border-left: 1px solid var(--border-color);
     transition: right var(--transition-base);
+    overflow-y: auto;
     z-index: 999;
   }
 
@@ -1948,34 +1962,107 @@ h1, h2, h3, h4, h5, h6 {
   .nav-toggle {
     display: flex;
     z-index: 1001;
+    margin-left: 4px;
   }
 
   .nav-actions {
-    display: none;
+    display: flex;
+    margin-left: auto;
   }
 
   .nav-link {
     width: 100%;
     text-align: left;
-    padding: 14px 18px;
+    padding: 12px 16px;
+    font-size: 1rem;
   }
 
-  .hero { min-height: auto; padding: 120px 0 60px; }
-  .hero-stats { flex-wrap: wrap; gap: 24px; }
+  .nav-link.active::after {
+    display: none;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    box-shadow: none;
+    border: none;
+    background: rgba(15, 23, 42, 0.03);
+    min-width: 0;
+    padding: 6px 8px;
+    margin: 4px 0 8px 10px;
+  }
+
+  .nav-dropdown:hover .nav-dropdown-menu {
+    transform: none;
+  }
+
+  .nav-dropdown-menu a {
+    padding: 9px 12px;
+    font-size: 0.88rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 28px 0 48px;
+  }
+
+  .hero-text-card {
+    padding: 24px 20px;
+  }
+
+  .hero-slideshow {
+    height: 195px;
+  }
+
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
   .hero-stat { flex: 1; min-width: 120px; }
   .hero-actions { flex-direction: column; }
   .hero-actions .btn { width: 100%; }
 
-  .section { padding: 60px 0; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .section { padding: 52px 0; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 20px; }
 
-  .footer-grid { grid-template-columns: 1fr; }
+  .step-detail-box {
+    padding: 20px;
+  }
+
+  .step-detail-box > div {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+
+  .step-detail-img {
+    width: 100%;
+    height: 180px;
+  }
+
+  .feature-visual-banner {
+    height: 220px !important;
+  }
+
+  .course-card .course-thumb {
+    height: 200px;
+  }
+
+  .course-card .course-body {
+    padding: 20px;
+  }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
 
   .tabs-nav {
     flex-wrap: wrap;
     border-radius: var(--radius-md);
     justify-content: center;
+    width: 100%;
+  }
+
+  .tab-btn {
+    padding: 10px 16px;
+    font-size: 0.84rem;
   }
 
   .pricing-card.featured {
@@ -1985,9 +2072,10 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-6px);
   }
 
-  .page-header { padding: 120px 0 60px; }
+  .page-header { padding: 36px 0 28px; }
 
-  .cta-banner { padding: 40px 24px; }
+  .cta-banner { padding: 36px 20px; }
+  .cta-banner h2 { font-size: 1.55rem; }
 
   .sidebar {
     transform: translateX(-100%);
@@ -2008,9 +2096,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 480px) {
-  .container { padding: 0 16px; }
-  .section-title { font-size: 1.8rem; }
-  .hero-text h1 { font-size: 2rem; }
+  .container { padding: 0 14px; }
+  .brand-logo-img { height: 54px; }
+  .lang-btn { padding: 6px 10px; font-size: 0.78rem; }
+  .section-title { font-size: 1.55rem; }
+  .hero-text h1 { font-size: 1.65rem !important; }
+  .hero-text p { font-size: 0.98rem !important; }
+  .mini-collage-grid img { height: 90px; }
   .stats-grid { grid-template-columns: 1fr; }
   .auth-card .card { padding: 32px 24px; }
 }
