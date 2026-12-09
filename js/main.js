@@ -214,7 +214,6 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.style.width = '0%';
     progressObserver.observe(bar);
   });
-});
 
   // --- Interactive 5-Step Methodology (index.html) ---
   const stepCards = document.querySelectorAll('.step-interactive-card');

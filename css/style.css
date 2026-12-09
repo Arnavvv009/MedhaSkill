@@ -368,13 +368,13 @@ h1, h2, h3, h4, h5, h6 {
 
 /* --- Navigation --- */
 .navbar {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 12px 0;
-  background: rgba(255, 255, 255, 0.94);
+  padding: 10px 0;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
@@ -554,11 +554,11 @@ h1, h2, h3, h4, h5, h6 {
 /* --- Hero Section --- */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh - 154px);
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding-top: 155px;
+  padding: 56px 0 72px;
 }
 
 .hero-photo-bg {
@@ -1296,7 +1296,7 @@ h1, h2, h3, h4, h5, h6 {
 /* --- Page Header (Inner Pages) --- */
 .page-header {
   position: relative;
-  padding: 195px 0 80px;
+  padding: 64px 0 48px;
   text-align: center;
   overflow: hidden;
 }
@@ -1906,38 +1906,13 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 1;
 }
 
-/* --- Scroll Animations --- */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-30px);
-  transition: all 0.7s ease;
-}
-
-.reveal-left.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
+/* --- Scroll Animations (Safe: never hides content) --- */
+.reveal,
+.reveal-left,
 .reveal-right {
-  opacity: 0;
-  transform: translateX(30px);
-  transition: all 0.7s ease;
-}
-
-.reveal-right.visible {
   opacity: 1;
-  transform: translateX(0);
+  transform: none;
+  transition: all 0.55s ease;
 }
 
 /* --- Responsive --- */
