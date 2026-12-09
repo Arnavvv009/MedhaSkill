@@ -219,6 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stepCards = document.querySelectorAll('.step-interactive-card');
   const stepTitle = document.getElementById('step-detail-title');
   const stepDesc = document.getElementById('step-detail-desc');
+  const stepImg = document.getElementById('step-detail-img');
   if (stepCards.length && stepTitle && stepDesc) {
     function activateStep(card) {
       stepCards.forEach((c) => c.classList.remove('active'));
@@ -226,6 +227,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const lang = (window.MedhaI18n && window.MedhaI18n.getLang()) || 'hi';
       stepTitle.textContent = lang === 'en' ? (card.dataset.detailEnTitle || '') : (card.dataset.detailHiTitle || '');
       stepDesc.textContent = lang === 'en' ? (card.dataset.detailEnDesc || '') : (card.dataset.detailHiDesc || '');
+      if (stepImg && card.dataset.img) {
+        stepImg.src = card.dataset.img;
+      }
     }
 
     stepCards.forEach((card) => {
@@ -235,6 +239,43 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('medha:langchange', () => {
       const activeCard = document.querySelector('.step-interactive-card.active');
       if (activeCard) activateStep(activeCard);
+    });
+  }
+
+  // --- Interactive Hero Trade Switcher (index.html) ---
+  const heroTradeBtns = document.querySelectorAll('.hero-trade-btn');
+  const heroTradeImg = document.getElementById('hero-trade-img');
+  const heroTradeTitle = document.getElementById('hero-trade-title');
+  const heroTradeSub = document.getElementById('hero-trade-sub');
+  const heroTradePct = document.getElementById('hero-trade-pct');
+  const heroTradeBar = document.getElementById('hero-trade-bar');
+  const heroTradeLink = document.getElementById('hero-trade-link');
+  const heroTradeNotes = document.getElementById('hero-trade-notes');
+
+  if (heroTradeBtns.length && heroTradeImg && heroTradeTitle) {
+    function applyHeroTrade(btn) {
+      heroTradeBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const lang = (window.MedhaI18n && window.MedhaI18n.getLang()) || 'hi';
+      heroTradeImg.src = btn.dataset.img || '';
+      heroTradeTitle.textContent = lang === 'en' ? (btn.dataset.enTitle || '') : (btn.dataset.hiTitle || '');
+      if (heroTradeSub) heroTradeSub.textContent = lang === 'en' ? (btn.dataset.enSub || '') : (btn.dataset.hiSub || '');
+      if (heroTradePct && heroTradeBar) {
+        const pct = btn.dataset.pct || '85';
+        heroTradePct.textContent = `${pct}%`;
+        heroTradeBar.style.width = `${pct}%`;
+      }
+      if (heroTradeLink && btn.dataset.url) heroTradeLink.href = btn.dataset.url;
+      if (heroTradeNotes && btn.dataset.notes) heroTradeNotes.href = btn.dataset.notes;
+    }
+
+    heroTradeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyHeroTrade(btn));
+    });
+
+    window.addEventListener('medha:langchange', () => {
+      const active = document.querySelector('.hero-trade-btn.active');
+      if (active) applyHeroTrade(active);
     });
   }
 });
