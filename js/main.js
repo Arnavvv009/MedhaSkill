@@ -4,7 +4,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   function getLang() {
-    return (window.MedhaI18n && window.MedhaI18n.getLang()) || localStorage.getItem('medhaskill_lang') || 'hi';
+    return (window.MedhaI18n && window.MedhaI18n.getLang()) || sessionStorage.getItem('medhaskill_lang') || 'hi';
   }
 
   // --- Navbar Scroll ---

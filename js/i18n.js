@@ -6,11 +6,14 @@
   const LANG_KEY = 'medhaskill_lang';
 
   function getSavedLang() {
-    return localStorage.getItem(LANG_KEY) || 'hi';
+    try {
+      localStorage.removeItem(LANG_KEY);
+    } catch (e) {}
+    return sessionStorage.getItem(LANG_KEY) || 'hi';
   }
 
   function applyLanguage(lang) {
-    localStorage.setItem(LANG_KEY, lang);
+    sessionStorage.setItem(LANG_KEY, lang);
     document.documentElement.lang = lang;
 
     // Translate elements with data-en attribute
