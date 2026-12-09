@@ -215,3 +215,27 @@ document.addEventListener('DOMContentLoaded', () => {
     progressObserver.observe(bar);
   });
 });
+
+  // --- Interactive 5-Step Methodology (index.html) ---
+  const stepCards = document.querySelectorAll('.step-interactive-card');
+  const stepTitle = document.getElementById('step-detail-title');
+  const stepDesc = document.getElementById('step-detail-desc');
+  if (stepCards.length && stepTitle && stepDesc) {
+    function activateStep(card) {
+      stepCards.forEach((c) => c.classList.remove('active'));
+      card.classList.add('active');
+      const lang = (window.MedhaI18n && window.MedhaI18n.getLang()) || 'hi';
+      stepTitle.textContent = lang === 'en' ? (card.dataset.detailEnTitle || '') : (card.dataset.detailHiTitle || '');
+      stepDesc.textContent = lang === 'en' ? (card.dataset.detailEnDesc || '') : (card.dataset.detailHiDesc || '');
+    }
+
+    stepCards.forEach((card) => {
+      card.addEventListener('click', () => activateStep(card));
+    });
+
+    window.addEventListener('medha:langchange', () => {
+      const activeCard = document.querySelector('.step-interactive-card.active');
+      if (activeCard) activateStep(activeCard);
+    });
+  }
+});
