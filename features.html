@@ -118,46 +118,111 @@
 
       <!-- Tab 2: Gamification -->
       <div id="gamification" class="tab-content">
+        <div class="grid-2" style="align-items: center; gap: 40px; margin-bottom: 44px;">
+          <div class="feature-visual-banner" style="height: 340px;">
+            <img src="assets/images/feature-gamification.jpg" alt="MedhaSkill Gamification & Badges">
+          </div>
+          <div class="card-glass">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <span class="badge badge-accent" id="sim-level-badge" data-en="Level 2 🏆">लेवल 2 🏆</span>
+              <strong id="sim-xp-value" style="font-size: 1.3rem; color: var(--primary);">350 XP</strong>
+            </div>
+            <h3 class="card-title" data-en="Interactive XP &amp; Reward Simulator">इंटरैक्टिव XP और पुरस्कार सिम्युलेटर</h3>
+            <p class="card-text" style="margin-bottom: 16px;" data-en="Click a mission below to see how completing ITI labs boosts your XP and level in real time!">नीचे किसी भी मिशन पर क्लिक करें और देखें कि ITI लैब पूरा करने से आपका XP और लेवल कैसे बढ़ता है!</p>
+            <div class="progress-bar" style="height: 12px; margin-bottom: 20px;">
+              <div id="sim-xp-bar" class="progress-fill primary" style="width: 40%;"></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="chip sim-xp-btn" data-xp="150" data-en="⚡ Wiring Lab (+150 XP)">⚡ वायरिंग लैब (+150 XP)</button>
+              <button type="button" class="chip sim-xp-btn" data-xp="200" data-en="🔧 Diesel Quiz (+200 XP)">🔧 डीजल क्विज़ (+200 XP)</button>
+              <button type="button" class="chip sim-xp-btn" data-xp="100" data-en="🍽️ Hygiene Challenge (+100 XP)">🍽️ स्वच्छता चैलेंज (+100 XP)</button>
+            </div>
+          </div>
+        </div>
+
         <div class="grid-3">
-          <div class="card">
-            <div class="card-icon accent">⭐</div>
-            <h3 class="card-title" data-en="XP &amp; Level Progression">XP और लेवल प्रगति</h3>
-            <p class="card-text" data-en="Earn experience points for every completed lesson, simulation, and quiz.">हर पूर्ण पाठ, सिमुलेशन और क्विज़ के लिए अनुभव अंक (XP) अर्जित करें।</p>
+          <div class="trade-showcase-card">
+            <div class="trade-showcase-img-wrap" style="height: 190px;">
+              <img src="assets/images/module-electrician-1.jpg" alt="XP & Level Progression">
+            </div>
+            <div class="trade-showcase-body">
+              <div class="card-icon accent">⭐</div>
+              <h3 class="card-title" data-en="XP &amp; Level Progression">XP और लेवल प्रगति</h3>
+              <p class="card-text" data-en="Earn experience points for every completed lesson, simulation, and quiz.">हर पूर्ण पाठ, सिमुलेशन और क्विज़ के लिए अनुभव अंक (XP) अर्जित करें।</p>
+            </div>
           </div>
-          <div class="card">
-            <div class="card-icon primary">🔥</div>
-            <h3 class="card-title" data-en="Daily Learning Streaks">दैनिक लर्निंग स्ट्रीक</h3>
-            <p class="card-text" data-en="Build consistent study habits with daily challenges and streak milestones.">दैनिक चुनौतियों और स्ट्रीक मील के पत्थर के साथ नियमित अध्ययन की आदत बनाएं।</p>
+          <div class="trade-showcase-card">
+            <div class="trade-showcase-img-wrap" style="height: 190px;">
+              <img src="assets/images/module-diesel-1.jpg" alt="Daily Learning Streaks">
+            </div>
+            <div class="trade-showcase-body">
+              <div class="card-icon primary">🔥</div>
+              <h3 class="card-title" data-en="Daily Learning Streaks">दैनिक लर्निंग स्ट्रीक</h3>
+              <p class="card-text" data-en="Build consistent study habits with daily challenges and streak milestones.">दैनिक चुनौतियों और स्ट्रीक मील के पत्थर के साथ नियमित अध्ययन की आदत बनाएं।</p>
+            </div>
           </div>
-          <div class="card">
-            <div class="card-icon secondary">🏆</div>
-            <h3 class="card-title" data-en="Badges &amp; Certificates">बैज और प्रमाणपत्र</h3>
-            <p class="card-text" data-en="Collect achievement badges and shareable certificates upon module completion.">मॉड्यूल पूरा होने पर उपलब्धि बैज और प्रमाणपत्र प्राप्त करें।</p>
+          <div class="trade-showcase-card">
+            <div class="trade-showcase-img-wrap" style="height: 190px;">
+              <img src="assets/images/module-food-1.jpg" alt="Badges & Certificates">
+            </div>
+            <div class="trade-showcase-body">
+              <div class="card-icon secondary">🏆</div>
+              <h3 class="card-title" data-en="Badges &amp; Certificates">बैज और प्रमाणपत्र</h3>
+              <p class="card-text" data-en="Collect achievement badges and shareable certificates upon module completion.">मॉड्यूल पूरा होने पर उपलब्धि बैज और प्रमाणपत्र प्राप्त करें।</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Analytics -->
+      <!-- Tab 3: Analytics -->
       <div id="analytics" class="tab-content">
-        <div class="grid-2">
-          <div class="card-glass">
-            <div class="card-icon violet">📈</div>
-            <h3 class="card-title" data-en="Real-Time Progress Tracking">रीयल-टाइम प्रगति ट्रैकिंग</h3>
-            <p class="card-text" data-en="See module completion, quiz accuracy, and time spent across every subject in one unified view.">एक ही स्थान पर हर विषय में मॉड्यूल पूर्णता, क्विज़ सटीकता और समय की जानकारी देखें।</p>
-            <div style="margin-top: 24px;">
-              <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px;"><span data-en="Science • Food Production">विज्ञान • खाद्य उत्पादन</span><span>84%</span></div>
-              <div class="progress-bar"><div class="progress-fill primary" data-width="84" style="width: 84%;"></div></div>
-            </div>
-            <div style="margin-top: 16px;">
-              <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px;"><span data-en="Science • Diesel Mechanic &amp; Electrician">विज्ञान • डीजल मैकेनिक और इलेक्ट्रीशियन</span><span>72%</span></div>
-              <div class="progress-bar"><div class="progress-fill secondary" data-width="72" style="width: 72%;"></div></div>
-            </div>
+        <div class="grid-2" style="align-items: center; gap: 40px; margin-bottom: 40px;">
+          <div class="feature-visual-banner" style="height: 340px;">
+            <img src="assets/images/feature-analytics.jpg" alt="MedhaSkill Learning Analytics">
           </div>
           <div class="card-glass">
-            <div class="card-icon secondary">🧭</div>
-            <h3 class="card-title" data-en="Direct Access Without Barriers">बिना किसी बाधा के सीधा एक्सेस</h3>
-            <p class="card-text" data-en="No separate restricted panels or login walls — every learning module, simulation, and analytics tool on MedhaSkill is open to you.">कोई अलग प्रतिबंधित पैनल या लॉगिन बाधा नहीं — MedhaSkill पर हर लर्निंग मॉड्यूल, सिमुलेशन और एनालिटिक्स टूल आपके लिए सीधे खुला है।</p>
-            <div style="margin-top: 24px;">
+            <div class="card-icon violet">📊</div>
+            <h3 class="card-title" data-en="Interactive Trade Analytics">इंटरैक्टिव ट्रेड एनालिटिक्स</h3>
+            <p class="card-text" style="margin-bottom: 18px;" data-en="Select any ITI trade below to preview live module completion and practical lab accuracy.">लाइव मॉड्यूल पूर्णता और प्रैक्टिकल लैब सटीकता देखने के लिए नीचे कोई भी ITI ट्रेड चुनें।</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;">
+              <button type="button" class="chip analytics-trade-btn active" data-v1="88" data-v2="92" data-hi-l1="खाद्य उत्पादन — मॉड्यूल पूर्णता" data-en-l1="Food Production — Module Completion" data-hi-l2="रसोई और स्वच्छता लैब सटीकता" data-en-l2="Kitchen &amp; Hygiene Lab Accuracy" data-en="🍽️ Food Production">🍽️ खाद्य उत्पादन</button>
+              <button type="button" class="chip analytics-trade-btn" data-v1="76" data-v2="85" data-hi-l1="डीजल मैकेनिक — मॉड्यूल पूर्णता" data-en-l1="Diesel Mechanic — Module Completion" data-hi-l2="इंजन डायग्नोस्टिक्स लैब सटीकता" data-en-l2="Engine Diagnostics Lab Accuracy" data-en="🔧 Diesel Mechanic">🔧 डीजल मैकेनिक</button>
+              <button type="button" class="chip analytics-trade-btn" data-v1="94" data-v2="89" data-hi-l1="इलेक्ट्रीशियन — मॉड्यूल पूर्णता" data-en-l1="Electrician — Module Completion" data-hi-l2="वायरिंग और मोटर लैब सटीकता" data-en-l2="Wiring &amp; Motor Lab Accuracy" data-en="⚡ Electrician">⚡ इलेक्ट्रीशियन</button>
+            </div>
+            <div style="margin-bottom: 16px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;margin-bottom:6px;">
+                <span id="an-bar1-label">खाद्य उत्पादन — मॉड्यूल पूर्णता</span>
+                <span id="an-bar1-val" style="color:var(--primary);">88%</span>
+              </div>
+              <div class="progress-bar" style="height: 10px;"><div id="an-bar1-fill" class="progress-fill primary" style="width: 88%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;margin-bottom:6px;">
+                <span id="an-bar2-label">रसोई और स्वच्छता लैब सटीकता</span>
+                <span id="an-bar2-val" style="color:var(--secondary);">92%</span>
+              </div>
+              <div class="progress-bar" style="height: 10px;"><div id="an-bar2-fill" class="progress-fill secondary" style="width: 92%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="trade-showcase-card">
+            <div class="trade-showcase-img-wrap" style="height: 190px;">
+              <img src="assets/images/module-diesel-2.jpg" alt="Real-Time Progress Tracking">
+            </div>
+            <div class="trade-showcase-body">
+              <h3 class="card-title" data-en="Real-Time Progress Tracking">रीयल-टाइम प्रगति ट्रैकिंग</h3>
+              <p class="card-text" data-en="See module completion, quiz accuracy, and time spent across every Science trade in one unified view.">एक ही स्थान पर हर विज्ञान ट्रेड में मॉड्यूल पूर्णता, क्विज़ सटीकता और समय की जानकारी देखें।</p>
+            </div>
+          </div>
+          <div class="trade-showcase-card">
+            <div class="trade-showcase-img-wrap" style="height: 190px;">
+              <img src="assets/images/module-electrician-2.jpg" alt="Direct Access Without Barriers">
+            </div>
+            <div class="trade-showcase-body">
+              <h3 class="card-title" data-en="Direct Access Without Barriers">बिना किसी बाधा के सीधा एक्सेस</h3>
+              <p class="card-text" style="margin-bottom: 18px; flex: 1;" data-en="No separate restricted panels or login walls — every learning module, simulation, and analytics tool on MedhaSkill is open to you.">कोई अलग प्रतिबंधित पैनल या लॉगिन बाधा नहीं — MedhaSkill पर हर लर्निंग मॉड्यूल, सिमुलेशन और एनालिटिक्स टूल आपके लिए सीधे खुला है।</p>
               <a href="courses.html" class="btn btn-secondary btn-sm" data-en="Explore All Modules →">सभी मॉड्यूल देखें →</a>
             </div>
           </div>

@@ -238,3 +238,74 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+/* ============================================
+   Interactive Gamification & Analytics Panels
+   ============================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Interactive XP Simulator (features.html)
+  const xpDisplay = document.getElementById('sim-xp-value');
+  const levelDisplay = document.getElementById('sim-level-badge');
+  const xpBar = document.getElementById('sim-xp-bar');
+  const xpBtns = document.querySelectorAll('.sim-xp-btn');
+  let currentXp = 350;
+
+  if (xpDisplay && levelDisplay && xpBar && xpBtns.length) {
+    function updateXpUI() {
+      const lang = (window.MedhaI18n && window.MedhaI18n.getLang()) || 'hi';
+      const level = Math.floor(currentXp / 250) + 1;
+      const pct = Math.min(100, Math.round(((currentXp % 250) / 250) * 100));
+      xpDisplay.textContent = `${currentXp} XP`;
+      levelDisplay.textContent = lang === 'en' ? `Level ${level} 🏆` : `लेवल ${level} 🏆`;
+      xpBar.style.width = `${pct === 0 ? 100 : pct}%`;
+    }
+
+    xpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const add = parseInt(btn.dataset.xp || '100', 10);
+        currentXp += add;
+        updateXpUI();
+        btn.classList.add('active');
+        setTimeout(() => btn.classList.remove('active'), 350);
+      });
+    });
+
+    window.addEventListener('medha:langchange', updateXpUI);
+  }
+
+  // Interactive Analytics Trade Switcher (features.html)
+  const tradeBtns = document.querySelectorAll('.analytics-trade-btn');
+  const bar1Label = document.getElementById('an-bar1-label');
+  const bar1Val = document.getElementById('an-bar1-val');
+  const bar1Fill = document.getElementById('an-bar1-fill');
+  const bar2Label = document.getElementById('an-bar2-label');
+  const bar2Val = document.getElementById('an-bar2-val');
+  const bar2Fill = document.getElementById('an-bar2-fill');
+
+  if (tradeBtns.length && bar1Val && bar1Fill && bar2Val && bar2Fill) {
+    function applyTradeStats(btn) {
+      tradeBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const v1 = btn.dataset.v1 || '84';
+      const v2 = btn.dataset.v2 || '91';
+      bar1Val.textContent = `${v1}%`;
+      bar1Fill.style.width = `${v1}%`;
+      bar2Val.textContent = `${v2}%`;
+      bar2Fill.style.width = `${v2}%`;
+      if (bar1Label && bar2Label) {
+        const lang = (window.MedhaI18n && window.MedhaI18n.getLang()) || 'hi';
+        bar1Label.textContent = lang === 'en' ? (btn.dataset.enL1 || 'Module Completion') : (btn.dataset.hiL1 || 'मॉड्यूल पूर्णता');
+        bar2Label.textContent = lang === 'en' ? (btn.dataset.enL2 || 'Practical Lab Accuracy') : (btn.dataset.hiL2 || 'प्रैक्टिकल लैब सटीकता');
+      }
+    }
+
+    tradeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyTradeStats(btn));
+    });
+
+    window.addEventListener('medha:langchange', () => {
+      const active = document.querySelector('.analytics-trade-btn.active');
+      if (active) applyTradeStats(active);
+    });
+  }
+});
