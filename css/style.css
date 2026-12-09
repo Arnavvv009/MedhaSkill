@@ -373,17 +373,22 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 16px 0;
+  padding: 12px 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
   transition: all var(--transition-base);
 }
 
 .navbar.scrolled {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
-  padding: 10px 0;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+  padding: 8px 0;
 }
 
 .navbar .container {
@@ -434,14 +439,14 @@ h1, h2, h3, h4, h5, h6 {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
 .nav-link {
-  padding: 10px 18px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  padding: 12px 22px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--text-primary);
   border-radius: var(--radius-full);
   transition: all var(--transition-fast);
   position: relative;
@@ -479,7 +484,7 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 12px;
-  min-width: 220px;
+  min-width: 280px;
   opacity: 0;
   visibility: hidden;
   transition: all var(--transition-fast);
@@ -562,16 +567,16 @@ h1, h2, h3, h4, h5, h6 {
   background-image: url('../assets/images/hero-workshop.jpg');
   background-size: cover;
   background-position: center;
-  opacity: 0.85;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0.34;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
   z-index: 0;
 }
 
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(248, 250, 252, 0.82) 0%, rgba(248, 250, 252, 0.45) 45%, rgba(248, 250, 252, 0.12) 100%);
+  background: linear-gradient(90deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.72) 55%, rgba(240, 253, 250, 0.52) 100%);
   z-index: 1;
 }
 
@@ -2180,13 +2185,37 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .lang-btn {
-  padding: 6px 12px;
-  font-size: 0.78rem;
+  padding: 8px 16px;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-muted);
   border-radius: var(--radius-full);
   transition: all var(--transition-fast);
   white-space: nowrap;
+}
+
+.hero-text-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: var(--radius-xl);
+  padding: 36px 40px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(13, 148, 136, 0.12);
+  color: #0F766E;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 18px;
 }
 
 .lang-btn:hover {
