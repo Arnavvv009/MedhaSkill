@@ -242,41 +242,78 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Interactive Hero Trade Switcher (index.html) ---
-  const heroTradeBtns = document.querySelectorAll('.hero-trade-btn');
-  const heroTradeImg = document.getElementById('hero-trade-img');
-  const heroTradeTitle = document.getElementById('hero-trade-title');
-  const heroTradeSub = document.getElementById('hero-trade-sub');
-  const heroTradePct = document.getElementById('hero-trade-pct');
-  const heroTradeBar = document.getElementById('hero-trade-bar');
-  const heroTradeLink = document.getElementById('hero-trade-link');
-  const heroTradeNotes = document.getElementById('hero-trade-notes');
+  // --- Hero Image Slideshow (index.html) ---
+  const slideCard = document.getElementById('hero-slideshow-card');
+  const slideImg = document.getElementById('hero-slide-img');
+  const slideIcon = document.getElementById('hero-slide-icon');
+  const slideTitle = document.getElementById('hero-slide-title');
+  const slideSub = document.getElementById('hero-slide-sub');
+  const slidePct = document.getElementById('hero-slide-pct');
+  const slideBar = document.getElementById('hero-slide-bar');
+  const slidePrev = document.getElementById('hero-slide-prev');
+  const slideNext = document.getElementById('hero-slide-next');
+  const slideDotsWrap = document.getElementById('hero-slide-dots');
 
-  if (heroTradeBtns.length && heroTradeImg && heroTradeTitle) {
-    function applyHeroTrade(btn) {
-      heroTradeBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+  if (slideCard && slideImg && slideTitle && slideDotsWrap) {
+    const slides = [
+      { img: 'assets/images/module-electrician-1.jpg', icon: '⚡', hiT: 'इलेक्ट्रीशियन स्किल लैब (भाग-1)', enT: 'Electrician Skill Lab (Part 1)', hiS: 'विद्युत परिपथ, वायरिंग और सुरक्षा उपकरण', enS: 'Electrical Circuits, Wiring & Safety Tools', pct: 88 },
+      { img: 'assets/images/module-electrician-2.jpg', icon: '🔌', hiT: 'इलेक्ट्रीशियन स्किल लैब (भाग-2)', enT: 'Electrician Skill Lab (Part 2)', hiS: 'मोटर नियंत्रण, ट्रांसफार्मर और अर्थिंग', enS: 'Motor Control, Transformers & Earthing', pct: 91 },
+      { img: 'assets/images/module-diesel-1.jpg', icon: '🔧', hiT: 'डीजल मैकेनिक (भाग-1)', enT: 'Diesel Mechanic (Part 1)', hiS: 'डीजल इंजन सिद्धांत और दहन चक्र', enS: 'Diesel Engine Principles & Combustion', pct: 84 },
+      { img: 'assets/images/module-diesel-2.jpg', icon: '⚙️', hiT: 'डीजल मैकेनिक (भाग-2)', enT: 'Diesel Mechanic (Part 2)', hiS: 'ईंधन इंजेक्शन और टर्बोचार्जर निवारण', enS: 'Fuel Injection & Turbocharger Diagnostics', pct: 86 },
+      { img: 'assets/images/module-food-1.jpg', icon: '🍽️', hiT: 'खाद्य उत्पादन (ग्रेड-2)', enT: 'Food Production (Grade 2)', hiS: 'खाद्य प्रसंस्करण, स्वच्छता और पाक विज्ञान', enS: 'Food Processing, Hygiene & Culinary Science', pct: 92 },
+      { img: 'assets/images/module-food-2.jpg', icon: '🥗', hiT: 'खाद्य उत्पादन (भाग-2)', enT: 'Food Production (Part 2)', hiS: 'खाद्य संरक्षण, पोषण और बेकिंग तकनीक', enS: 'Food Preservation, Nutrition & Baking', pct: 89 },
+      { img: 'assets/images/collage-cert.jpg', icon: '🛠️', hiT: 'फिटर स्किल लैब (ITI)', enT: 'Fitter Skill Lab (ITI)', hiS: 'सटीक मापन, बेंच फिटिंग और असेंबली', enS: 'Precision Measurement, Fitting & Assembly', pct: 85 },
+      { img: 'assets/images/step-explore.jpg', icon: '🔩', hiT: 'टर्नर स्किल लैब (ITI)', enT: 'Turner Skill Lab (ITI)', hiS: 'लेथ मशीन संचालन और सटीक मशीनिंग', enS: 'Lathe Operations & Precision Machining', pct: 87 }
+    ];
+
+    let idx = 0;
+    let timer = null;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'hero-slide-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Slide ${i + 1}`);
+      dot.addEventListener('click', () => {
+        showSlide(i);
+        restartAuto();
+      });
+      slideDotsWrap.appendChild(dot);
+    });
+
+    function showSlide(n) {
+      idx = (n + slides.length) % slides.length;
+      const s = slides[idx];
       const lang = (window.MedhaI18n && window.MedhaI18n.getLang()) || 'hi';
-      heroTradeImg.src = btn.dataset.img || '';
-      heroTradeTitle.textContent = lang === 'en' ? (btn.dataset.enTitle || '') : (btn.dataset.hiTitle || '');
-      if (heroTradeSub) heroTradeSub.textContent = lang === 'en' ? (btn.dataset.enSub || '') : (btn.dataset.hiSub || '');
-      if (heroTradePct && heroTradeBar) {
-        const pct = btn.dataset.pct || '85';
-        heroTradePct.textContent = `${pct}%`;
-        heroTradeBar.style.width = `${pct}%`;
+      slideImg.style.opacity = '0.35';
+      setTimeout(() => {
+        slideImg.src = s.img;
+        slideImg.style.opacity = '1';
+      }, 150);
+      if (slideIcon) slideIcon.textContent = s.icon;
+      slideTitle.textContent = lang === 'en' ? s.enT : s.hiT;
+      if (slideSub) slideSub.textContent = lang === 'en' ? s.enS : s.hiS;
+      if (slidePct && slideBar) {
+        slidePct.textContent = `${s.pct}%`;
+        slideBar.style.width = `${s.pct}%`;
       }
-      if (heroTradeLink && btn.dataset.url) heroTradeLink.href = btn.dataset.url;
-      if (heroTradeNotes && btn.dataset.notes) heroTradeNotes.href = btn.dataset.notes;
+      slideDotsWrap.querySelectorAll('.hero-slide-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === idx);
+      });
     }
 
-    heroTradeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => applyHeroTrade(btn));
-    });
+    function restartAuto() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => showSlide(idx + 1), 3500);
+    }
 
-    window.addEventListener('medha:langchange', () => {
-      const active = document.querySelector('.hero-trade-btn.active');
-      if (active) applyHeroTrade(active);
-    });
+    if (slidePrev) slidePrev.addEventListener('click', () => { showSlide(idx - 1); restartAuto(); });
+    if (slideNext) slideNext.addEventListener('click', () => { showSlide(idx + 1); restartAuto(); });
+    slideCard.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+    slideCard.addEventListener('mouseleave', restartAuto);
+    window.addEventListener('medha:langchange', () => showSlide(idx));
+
+    restartAuto();
   }
 });
 
