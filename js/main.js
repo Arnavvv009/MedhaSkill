@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Hero Image Slideshow (index.html) ---
+  // --- Automatic Hero Image Slideshow (index.html) ---
   const slideCard = document.getElementById('hero-slideshow-card');
   const slideImg = document.getElementById('hero-slide-img');
   const slideIcon = document.getElementById('hero-slide-icon');
@@ -250,11 +250,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const slideSub = document.getElementById('hero-slide-sub');
   const slidePct = document.getElementById('hero-slide-pct');
   const slideBar = document.getElementById('hero-slide-bar');
-  const slidePrev = document.getElementById('hero-slide-prev');
-  const slideNext = document.getElementById('hero-slide-next');
-  const slideDotsWrap = document.getElementById('hero-slide-dots');
 
-  if (slideCard && slideImg && slideTitle && slideDotsWrap) {
+  if (slideCard && slideImg && slideTitle) {
     const slides = [
       { img: 'assets/images/module-electrician-1.jpg', icon: '⚡', hiT: 'इलेक्ट्रीशियन स्किल लैब (भाग-1)', enT: 'Electrician Skill Lab (Part 1)', hiS: 'विद्युत परिपथ, वायरिंग और सुरक्षा उपकरण', enS: 'Electrical Circuits, Wiring & Safety Tools', pct: 88 },
       { img: 'assets/images/module-electrician-2.jpg', icon: '🔌', hiT: 'इलेक्ट्रीशियन स्किल लैब (भाग-2)', enT: 'Electrician Skill Lab (Part 2)', hiS: 'मोटर नियंत्रण, ट्रांसफार्मर और अर्थिंग', enS: 'Motor Control, Transformers & Earthing', pct: 91 },
@@ -267,19 +264,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     let idx = 0;
-    let timer = null;
-
-    slides.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'hero-slide-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', `Slide ${i + 1}`);
-      dot.addEventListener('click', () => {
-        showSlide(i);
-        restartAuto();
-      });
-      slideDotsWrap.appendChild(dot);
-    });
 
     function showSlide(n) {
       idx = (n + slides.length) % slides.length;
@@ -297,23 +281,10 @@ document.addEventListener('DOMContentLoaded', () => {
         slidePct.textContent = `${s.pct}%`;
         slideBar.style.width = `${s.pct}%`;
       }
-      slideDotsWrap.querySelectorAll('.hero-slide-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === idx);
-      });
     }
 
-    function restartAuto() {
-      if (timer) clearInterval(timer);
-      timer = setInterval(() => showSlide(idx + 1), 3500);
-    }
-
-    if (slidePrev) slidePrev.addEventListener('click', () => { showSlide(idx - 1); restartAuto(); });
-    if (slideNext) slideNext.addEventListener('click', () => { showSlide(idx + 1); restartAuto(); });
-    slideCard.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
-    slideCard.addEventListener('mouseleave', restartAuto);
+    setInterval(() => showSlide(idx + 1), 2800);
     window.addEventListener('medha:langchange', () => showSlide(idx));
-
-    restartAuto();
   }
 });
 
